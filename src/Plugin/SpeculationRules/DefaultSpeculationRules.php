@@ -2,6 +2,7 @@
 
 namespace Drupal\speculative_loading\Plugin\SpeculationRules;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Plugin\PluginBase;
 use Drupal\speculative_loading\Plugin\SpeculationRulesInterface;
 
@@ -14,10 +15,18 @@ use Drupal\speculative_loading\Plugin\SpeculationRulesInterface;
  *   description = @Translation("Default implementation for speculation rules.")
  * )
  */
+#[\Drupal\speculative_loading\Attribute\SpeculationRules(
+  id: "default",
+  title: new TranslatableMarkup("Default Speculation Rules"),
+  description: new TranslatableMarkup("Default implementation for speculation rules."),
+)]
 class DefaultSpeculationRules extends PluginBase implements SpeculationRulesInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @return list<array<string, mixed>>
+   *   The rule arrays to append.
    */
   public function getRules(string $mode): array {
     // The default plugin doesn't add any rules beyond those in the manager.
@@ -26,6 +35,9 @@ class DefaultSpeculationRules extends PluginBase implements SpeculationRulesInte
 
   /**
    * {@inheritdoc}
+   *
+   * @return list<string>
+   *   The site-relative path patterns to exclude.
    */
   public function getExcludePaths(string $mode): array {
     // List of default paths to exclude from speculation loading.
