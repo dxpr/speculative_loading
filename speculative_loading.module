@@ -13,14 +13,16 @@ use Drupal\Core\Routing\RouteMatchInterface;
  * Implements hook_help().
  */
 #[LegacyHook]
-function speculative_loading_help($route_name, RouteMatchInterface $route_match) {
+function speculative_loading_help(string $route_name, RouteMatchInterface $route_match): ?string {
   return \Drupal::service(SpeculativeLoadingHooks::class)->help($route_name, $route_match);
 }
 
 /**
  * Implements hook_page_attachments().
+ *
+ * @phpstan-param array<string, mixed> $attachments
  */
 #[LegacyHook]
-function speculative_loading_page_attachments(array &$attachments) {
+function speculative_loading_page_attachments(array &$attachments): void {
   \Drupal::service(SpeculativeLoadingHooks::class)->pageAttachments($attachments);
 }

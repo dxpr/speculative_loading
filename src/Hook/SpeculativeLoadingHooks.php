@@ -30,14 +30,17 @@ final class SpeculativeLoadingHooks {
    * Implements hook_help().
    */
   #[Hook('help')]
-  public function help($route_name, RouteMatchInterface $route_match) {
+  public function help(string $route_name, RouteMatchInterface $route_match): ?string {
     if ($route_name === 'help.page.speculative_loading') {
       return '<p>' . $this->t('This module adds support for the Speculation Rules API, which allows defining rules by which certain URLs are dynamically prefetched or prerendered.') . '</p>';
     }
+    return NULL;
   }
 
   /**
    * Implements hook_page_attachments().
+   *
+   * @phpstan-param array<string, mixed> $attachments
    */
   #[Hook('page_attachments')]
   public function pageAttachments(array &$attachments): void {
