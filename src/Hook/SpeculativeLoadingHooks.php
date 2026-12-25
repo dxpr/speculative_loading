@@ -2,6 +2,7 @@
 
 namespace Drupal\speculative_loading\Hook;
 
+use Drupal\Component\Serialization\Json;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Hook\Attribute\Hook;
@@ -64,7 +65,10 @@ final class SpeculativeLoadingHooks {
       [
         '#type' => 'html_tag',
         '#tag' => 'script',
-        '#value' => json_encode($rules, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+        // The URL patterns contain both "/*" and "*/". HTML minifiers take the
+        // text between them for a comment and remove it, so the slashes must
+        // be escaped. Json::encode() does that.
+        '#value' => Json::encode($rules),
         '#attributes' => [
           'type' => 'speculationrules',
         ],
